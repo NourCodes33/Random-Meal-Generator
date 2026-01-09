@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Random Meal Generator</title>
+  <style>
+    body {
+      background: #fffbf0;
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+      min-height: 100vh;
+    }
+
+    h1 {
+      color: #ff6f61;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    button {
+      padding: 15px 30px;
+      font-size: 18px;
+      background-color: #ff6f61;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+      margin-bottom: 30px;
+    }
+
+    button:hover {
+      background-color: #ff3b2f;
+    }
+
+    .recipe-card {
+      background-color: #fff3e6;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      padding: 20px;
+      max-width: 400px;
+      width: 100%;
+      text-align: center;
+      transition: transform 0.2s;
+    }
+
+    .recipe-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .recipe-card img {
+      width: 100%;
+      border-radius: 12px;
+      margin-bottom: 15px;
+    }
+
+    .recipe-card h2 {
+      color: #ff6f61;
+      margin-bottom: 10px;
+    }
+
+    .recipe-card ul {
+      list-style-type: none;
+      margin-bottom: 15px;
+      text-align: left;
+      padding-left: 0;
+    }
+
+    .recipe-card ul li {
+      margin-bottom: 5px;
+      padding-left: 10px;
+      position: relative;
+    }
+
+    .recipe-card ul li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: #ff6f61;
+    }
+
+    .recipe-card p {
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <h1>🍽 Random Meal Generator 🍴</h1>
+  <button id="generateBtn">Generate Meal</button>
+
+  <!-- Recipe card visible by default with placeholder -->
+  <div id="recipeContainer" class="recipe-card">
+    <img id="recipeImage" src="https://images.unsplash.com/photo-1603071159934-1f8b935b85e5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=400" alt="Meal Image">
+    <h2 id="recipeTitle">Click "Generate Meal" to get a recipe!</h2>
+    <ul id="recipeIngredients">
+      <li>Example ingredient 1</li>
+      <li>Example ingredient 2</li>
+    </ul>
+    <p id="recipeInstructions">Instructions will appear here.</p>
+  </div>
+
+  <script>
+    const recipes = [
+      {
+        title: "Spaghetti Carbonara",
+        image: "https://images.unsplash.com/photo-1603071159934-1f8b935b85e5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=400",
+        ingredients: ["200g spaghetti", "100g pancetta", "2 eggs", "50g Parmesan", "Black pepper"],
+        instructions: "Cook spaghetti. Fry pancetta. Mix eggs and cheese. Combine everything off heat. Serve hot."
+      },
+      {
+        title: "Chicken Salad",
+        image: "https://images.unsplash.com/photo-1604908177525-8c72a8edc6b8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=400",
+        ingredients: ["200g chicken breast", "Lettuce", "Cherry tomatoes", "Cucumber", "Dressing"],
+        instructions: "Grill chicken. Chop veggies. Mix all together with dressing. Serve chilled."
+      },
+      {
+        title: "Veggie Stir Fry",
+        image: "https://images.unsplash.com/photo-1600891964599-f61ba0e24092?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=400",
+        ingredients: ["Broccoli", "Carrots", "Bell peppers", "Soy sauce", "Garlic", "Olive oil"],
+        instructions: "Heat oil. Add garlic & vegetables. Stir fry 5-7 mins. Add soy sauce and serve hot."
+      },
+      {
+        title: "Pancakes",
+        image: "https://images.unsplash.com/photo-1584270354949-c1a31607f7f3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=400",
+        ingredients: ["1 cup flour", "2 tbsp sugar", "1 cup milk", "1 egg", "Butter for frying"],
+        instructions: "Mix ingredients into batter. Heat pan with butter. Pour batter and cook golden on both sides. Serve with syrup."
+      }
+    ];
+
+    const generateBtn = document.getElementById("generateBtn");
+    const recipeTitle = document.getElementById("recipeTitle");
+    const recipeIngredients = document.getElementById("recipeIngredients");
+    const recipeInstructions = document.getElementById("recipeInstructions");
+    const recipeImage = document.getElementById("recipeImage");
+
+    generateBtn.addEventListener("click", () => {
+      const randomIndex = Math.floor(Math.random() * recipes.length);
+      const recipe = recipes[randomIndex];
+
+      recipeTitle.textContent = recipe.title;
+      recipeImage.src = recipe.image;
+
+      recipeIngredients.innerHTML = "";
+      recipe.ingredients.forEach(item => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        recipeIngredients.appendChild(li);
+      });
+
+      recipeInstructions.textContent = recipe.instructions;
+    });
+  </script>
+</body>
+</html>
